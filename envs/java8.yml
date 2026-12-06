@@ -1,0 +1,6 @@
+name: max-duplex-java8
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - openjdk=8.0.472

@@ -1,0 +1,12 @@
+name: max-duplex-samtools019
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - _openmp_mutex=4.5
+  - libgcc=16.1.0
+  - libgomp=16.1.0
+  - libzlib=1.3.2
+  - ncurses=6.6
+  - samtools=0.1.19

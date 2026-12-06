@@ -1,0 +1,11 @@
+# conda environments created from envs/*.yml
+.conda/
+# outputs and data: never commit sequencing data or results
+out/
+*.bam
+*.bai
+*.fastq.gz
+*.fq.gz
+*.pileup.gz
+*.log
+tmp/
