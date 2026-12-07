@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.1
+Documentation only; scripts and results are those of v1.0.0.
+
+- README: the conda environments that already exist on O2 are in `/n/scratch/users/y/yuw469/MTLE_P2/env`
+  (`ENVDIR`); `~/agilent-max-duplex/.conda`, given before, does not exist. How to create the
+  environments in a permanent folder instead. `ENVDIR` added to the Run example. Clone over HTTPS
+  (no GitHub key needed for this public repository).
+- docs/validation.md: the environments used for the reference result, and the check of v1.0.0 against it.
+
 ## v1.0.0
 First frozen version for iGeneTech IGT UMI duplex libraries. Derived from agilent-max-duplex v1.1.0
 with the library chemistry settings of its branch `igenetech-chemistry` (5f62741; applied on O2 as

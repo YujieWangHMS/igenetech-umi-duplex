@@ -80,8 +80,9 @@ capture window (chr1:114713991–114714008, in all five samples) lie outside the
 Reference: the five samples above, processed on O2 with agilent-max-duplex `igenetech-local` (f87dea5)
 with `READ_STRUCTURE="6M1S+T 6M1S+T"`, `ADAPTER_JUNCTION=7`, FilterConsensusReads 4 2 2, 8 CPUs
 (2026-11-25), calling rerun with the T364V1 BED (2026-11-30). Those are the processing and calling
-commands of v1.0.0. Reference `human_v38.fasta` as in the README; the conda environments of
-agilent-max-duplex (same `envs/*.yml`).
+commands of v1.0.0. Reference `human_v38.fasta` as in the README; conda environments in
+`/n/scratch/users/y/yuw469/MTLE_P2/env` (`ENVDIR`; agilent: fgbio 2.1.0, Picard 3.5.0, bwa 0.7.19,
+samtools 1.24; umi: samtools 1.15.1, OpenJDK 11, Perl 5.32.1; the versions of `envs/*.yml`).
 
 Inputs at the time (O2 scratch; copy them to a permanent folder for long-term use):
 FASTQs `/n/scratch/users/y/yuw469/iGeneTech_MRD/fastq/<sample>/<sample>_{1,2}.fastq.gz`, BED
@@ -105,3 +106,7 @@ diff <(bash scripts/checksums.sh) docs/reference_checksums.tsv
 
 No output means identical results. ANNOVAR output is not part of the checksums: it depends on the
 databases in `HUMANDB`.
+
+v1.0.0 was checked this way on O2 (2026-12-07): the five samples, run from the FASTQs into a new
+output folder with the BED, reference and `ENVDIR` above and 8 CPUs, gave checksums identical to
+`docs/reference_checksums.tsv`.

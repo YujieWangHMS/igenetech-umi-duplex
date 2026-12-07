@@ -8,7 +8,7 @@ consensus reads are filtered with `--min-reads 4 2 2`, overlapping mates are cli
 called with the lab's **MosaicHunter** chain, and the calls are annotated with **ANNOVAR**.
 A call is a site with at least 4 alt reads, P(mosaic) > 0.5 and VAF < 30%.
 
-Current version: **v1.0.0**. It is the iGeneTech configuration of
+Current version: **v1.0.1** (documentation only; the pipeline is that of v1.0.0). It is the iGeneTech configuration of
 [agilent-max-duplex](https://github.com/YujieWangHMS/agilent-max-duplex) v1.1.0 with the library
 chemistry settings (branch `igenetech-chemistry`), frozen as its own pipeline: one consensus level
 instead of m2 + m1, and ANNOVAR annotation added. Processing and calling commands are those used for
@@ -34,18 +34,28 @@ Not included: indel calling, and filtering of the calls by population frequency 
 ## Install
 
 ```bash
-git clone git@github.com:YujieWangHMS/igenetech-umi-duplex.git
+git clone https://github.com/YujieWangHMS/igenetech-umi-duplex.git
 cd igenetech-umi-duplex
-bash scripts/setup_envs.sh        # five conda environments in .conda/, plus the R package yyxMosaicHunter
-bash scripts/check_setup.sh       # after setting OUT and BED (see Configure)
+bash scripts/setup_envs.sh        # five conda environments in $ENVDIR (default .conda/), plus the R package yyxMosaicHunter
+bash scripts/check_setup.sh       # after setting OUT, BED and ENVDIR (see Configure and Run)
 ```
 
-The environments are the same as those of agilent-max-duplex (same `envs/*.yml`). If they already
-exist there, use them instead of creating new ones: `ENVDIR=~/agilent-max-duplex/.conda`.
+**Existing environments on O2.** The environments are the same as those of agilent-max-duplex (same
+`envs/*.yml`). On O2, a copy that already works is in `/n/scratch/users/y/yuw469/MTLE_P2/env`; it was
+used for the validation in [docs/validation.md](docs/validation.md). To use it instead of creating new
+environments, skip `setup_envs.sh` and set, in every shell that runs the pipeline:
 
-`setup_envs.sh` creates the environments from `envs/*.yml` (versions without build strings). If an
-environment cannot be solved, `envs/*.explicit.txt` reproduce the original environments exactly on
-linux-64: `conda create -p .conda/<env> --file envs/<env>.explicit.txt`, then
+```bash
+export ENVDIR=/n/scratch/users/y/yuw469/MTLE_P2/env
+```
+
+That folder is on scratch, where files not used for 30 days are deleted. For long-term use, create
+the environments in a permanent folder and keep that `ENVDIR` from then on, e.g.
+`export ENVDIR=/n/data1/<lab folder>/conda_igt; bash scripts/setup_envs.sh`.
+
+`setup_envs.sh` creates the environments from `envs/*.yml` (versions without build strings) in
+`ENVDIR`. If an environment cannot be solved, `envs/*.explicit.txt` reproduce the original environments
+exactly on linux-64: `conda create -p $ENVDIR/<env> --file envs/<env>.explicit.txt`, then
 `bash scripts/install_r_packages.sh`. The pipeline runs R with the environment's library only, so
 packages in a personal R library are never used. The lab tools used for calling are in `tools/`
 (see `tools/README.md`).
@@ -62,7 +72,7 @@ Every setting can also be given on the command line.
 | `REF` | reference FASTA (default above) |
 | `MIN_READS` | FilterConsensusReads `--min-reads` (default `4 2 2`; `2 1 1` is Agilent's default) |
 | `ANNOTATE`, `ANNOVAR`, `HUMANDB`, `ANNOVAR_PROTOCOL`, `ANNOVAR_OPERATION` | annotation (defaults: the lab's ANNOVAR and the protocol of the lab's pathogenicity pipeline) |
-| `ENVDIR` | the conda environments (default `.conda/` in the repository) |
+| `ENVDIR` | the conda environments (default `.conda/` in the repository; existing copy on O2: see Install) |
 
 `READ_STRUCTURE` (`6M1S+T 6M1S+T`) and `ADAPTER_JUNCTION` (7) describe the iGeneTech library; change
 them only for another chemistry.
@@ -71,6 +81,7 @@ them only for another chemistry.
 
 ```bash
 export OUT=/n/scratch/users/x/xyz123/my_project BED=/path/to/targets.bed
+export ENVDIR=/n/scratch/users/y/yuw469/MTLE_P2/env     # or your own environments (see Install)
 
 python3 scripts/make_sheet.py $OUT/samples.tsv /path/to/fastq_folder   # 1. sample sheet
 bash scripts/check_setup.sh                                           # 2. check everything
@@ -78,6 +89,9 @@ bash scripts/submit.sh                                                # 3. all s
 bash scripts/status.sh                                                # 4. progress
 bash scripts/collect_calls.sh                                         # 5. all calls in one table
 ```
+
+These variables are not remembered: set them again in a new shell, or keep them in a copy of
+`config.sh` and run the scripts with `CONFIG=/path/to/copy`.
 
 `make_sheet.py` recognises Illumina file names (`S1_S1_L001_R1_001.fastq.gz`; index files are
 ignored and several lanes of a sample are joined) and one folder per sample

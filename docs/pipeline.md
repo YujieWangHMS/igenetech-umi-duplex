@@ -1,4 +1,4 @@
-# Pipeline steps (v1.0.0)
+# Pipeline steps (v1.0.0, unchanged in v1.0.1)
 
 Scripts: `scripts/run_sample.sh` (steps 1–23), `scripts/call.sh` (calling), `scripts/annotate.sh`
 (ANNOVAR, when `ANNOTATE=1`). Step numbers follow Agilent's document *step_by_step_fgbio_deduplication*
